@@ -8,7 +8,7 @@ import { projects } from "@/lib/projects";
 export const metadata: Metadata = {
   title: "Our Portfolio — Case Studies & Project Work",
   description:
-    "Explore Alphabyte's project case studies: healthcare applications, business websites, ERP systems, CRM platforms and 3D & AR retail experiences.",
+    "Explore Alphabyte's real project portfolio: government platforms, e-commerce stores, community apps, transit systems, SaaS tools and enterprise collaboration platforms.",
   alternates: { canonical: "/portfolio" },
 };
 
@@ -17,8 +17,8 @@ export default function PortfolioPage() {
     <>
       <PageHero
         eyebrow="Our portfolio"
-        title="Real projects, presented as case studies"
-        description="Every project below follows the same honest structure: the problem, the solution, the features and the technologies actually used."
+        title="Real projects, real businesses"
+        description="From government citizen-services platforms to e-commerce stores and enterprise SaaS — every project below is real work with a live reference."
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
@@ -32,9 +32,9 @@ export default function PortfolioPage() {
 
         <Reveal className="mt-12">
           <p className="mx-auto max-w-2xl text-center text-sm leading-relaxed text-mist">
-            Portfolio entries present client-approved information only. Approved
-            screenshots, demo videos and live links are added to each case study
-            as they become available.
+            Projects marked <span className="font-semibold text-brand">LIVE</span> can be
+            visited directly. Portfolio entries present confirmed information only —
+            detailed case studies are expanded as client approvals allow.
           </p>
         </Reveal>
       </section>

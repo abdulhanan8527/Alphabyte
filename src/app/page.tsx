@@ -40,7 +40,8 @@ const TECH_MARQUEE = [
 ];
 
 export default function Home() {
-  const moreProjects = projects.filter((p) => !p.featured);
+  const heroProjects = featuredProjects.slice(0, 3);
+  const moreProjects = projects.filter((p) => !heroProjects.includes(p));
 
   return (
     <>
@@ -196,11 +197,11 @@ export default function Home() {
           <SectionHeading
             eyebrow="Our Portfolio"
             title="Work we've actually shipped."
-            description="A snapshot of the applications and systems we've designed and built. Every project below is real work — no mock clients, no invented results."
+            description="Real projects for real businesses — from government platforms and e-commerce stores to enterprise SaaS tools. Every project below is live or in active development."
           />
           <div className="mt-16">
             <StickyStack
-              items={featuredProjects.map((project) => ({
+              items={heroProjects.map((project) => ({
                 eyebrow: `${project.category} — ${project.industry}`,
                 title: project.title,
                 description: project.overview,
@@ -242,7 +243,7 @@ export default function Home() {
           </div>
           {moreProjects.length > 0 && (
             <div className="mt-20">
-              <div className="grid gap-6 sm:grid-cols-2">
+              <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {moreProjects.map((project, i) => (
                   <Reveal key={project.slug} delay={i * 0.08}>
                     <ProjectCard project={project} />

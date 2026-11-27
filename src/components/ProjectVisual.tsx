@@ -170,6 +170,107 @@ export default function ProjectVisual({
           <SkeletonLine />
         </PhoneFrame>
       )}
+
+      {kind === "ecommerce" && (
+        <div className="w-full max-w-md">
+          <BrowserChrome>
+            <div className="space-y-3">
+              <div className="flex items-center justify-between">
+                <SkeletonLine w="w-20" tone="bg-brand/60" />
+                <div className="flex gap-2">
+                  <SkeletonLine w="w-6" />
+                  <SkeletonLine w="w-6" />
+                  <div className="h-4 w-4 rounded-full bg-burgundy/40" />
+                </div>
+              </div>
+              <div className="grid grid-cols-3 gap-2">
+                {[1, 2, 3].map((i) => (
+                  <div key={i} className="space-y-1.5 rounded-lg border border-charcoal/8 p-2">
+                    <div className="h-12 rounded-md bg-brand/10" />
+                    <SkeletonLine w="w-4/5" />
+                    <SkeletonLine w="w-1/2" tone="bg-brand/50" />
+                  </div>
+                ))}
+              </div>
+              <div className="flex items-center justify-between rounded-md bg-charcoal/5 px-3 py-2">
+                <SkeletonLine w="w-16" />
+                <div className="h-6 w-20 rounded-full bg-brand" />
+              </div>
+            </div>
+          </BrowserChrome>
+        </div>
+      )}
+
+      {kind === "platform" && (
+        <div className="w-full max-w-md">
+          <BrowserChrome>
+            <div className="space-y-3">
+              <div className="flex items-center gap-2">
+                <div className="h-6 w-6 rounded-md bg-brand/60" />
+                <SkeletonLine w="w-24" tone="bg-brand/40" />
+                <div className="ml-auto flex gap-1.5">
+                  <SkeletonLine w="w-10" />
+                  <SkeletonLine w="w-10" />
+                </div>
+              </div>
+              <div className="grid grid-cols-2 gap-2">
+                <div className="space-y-2 rounded-lg bg-charcoal/5 p-3">
+                  <div className="h-8 rounded-md bg-brand/15" />
+                  <SkeletonLine w="w-3/4" />
+                  <SkeletonLine w="w-1/2" />
+                </div>
+                <div className="space-y-2 rounded-lg bg-charcoal/5 p-3">
+                  <div className="h-8 rounded-md bg-burgundy/15" />
+                  <SkeletonLine w="w-2/3" />
+                  <SkeletonLine w="w-3/4" />
+                </div>
+              </div>
+              <div className="flex gap-2">
+                <div className="h-8 flex-1 rounded-md bg-charcoal/8" />
+                <div className="h-8 flex-1 rounded-md bg-charcoal/8" />
+                <div className="h-8 flex-1 rounded-md bg-brand/20" />
+              </div>
+            </div>
+          </BrowserChrome>
+        </div>
+      )}
+
+      {kind === "saas" && (
+        <div className="w-full max-w-md">
+          <BrowserChrome>
+            <div className="flex gap-3">
+              <div className="hidden w-14 space-y-2 sm:block">
+                <div className="h-5 rounded-md bg-brand/50" />
+                <SkeletonLine />
+                <SkeletonLine />
+                <SkeletonLine />
+                <SkeletonLine />
+              </div>
+              <div className="flex-1 space-y-3">
+                <div className="grid grid-cols-2 gap-2">
+                  <div className="rounded-lg bg-brand/10 p-2.5">
+                    <SkeletonLine w="w-1/2" tone="bg-brand/50" />
+                    <div className="mt-2 h-5 w-8 rounded bg-brand/70" />
+                  </div>
+                  <div className="rounded-lg bg-burgundy/10 p-2.5">
+                    <SkeletonLine w="w-1/2" tone="bg-burgundy/50" />
+                    <div className="mt-2 h-5 w-6 rounded bg-burgundy/60" />
+                  </div>
+                </div>
+                <div className="space-y-1.5 rounded-md bg-charcoal/5 p-2.5">
+                  <SkeletonLine w="w-full" />
+                  <SkeletonLine w="w-5/6" />
+                  <SkeletonLine w="w-4/6" />
+                </div>
+                <div className="flex gap-2">
+                  <div className="h-7 flex-1 rounded-md bg-brand/80" />
+                  <div className="h-7 w-16 rounded-md bg-charcoal/10" />
+                </div>
+              </div>
+            </div>
+          </BrowserChrome>
+        </div>
+      )}
     </div>
   );
 }

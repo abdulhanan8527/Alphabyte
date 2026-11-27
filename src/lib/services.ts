@@ -4,6 +4,7 @@ import {
   Smartphone,
   Workflow,
   Box,
+  ShoppingCart,
   type LucideIcon,
 } from "lucide-react";
 
@@ -51,6 +52,24 @@ export const services: Service[] = [
       "Direct channel to your customers",
       "Higher engagement than mobile web alone",
       "One team from design to store release",
+    ],
+  },
+  {
+    slug: "ecommerce-solutions",
+    title: "E-commerce Solutions",
+    icon: ShoppingCart,
+    summary:
+      "Online storefronts and shopping experiences that help businesses present products, support customer journeys and drive sales through polished digital commerce.",
+    capabilities: [
+      "Product catalogues and category management",
+      "Shopping cart and secure checkout flows",
+      "Payment gateway integration",
+      "Promotions, bundles and campaign merchandising",
+    ],
+    businessValue: [
+      "Sell to customers anywhere, anytime",
+      "Professional shopping experience that builds trust",
+      "Promotional tools that drive repeat purchases",
     ],
   },
   {

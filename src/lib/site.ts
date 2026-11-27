@@ -9,16 +9,16 @@ export const site = {
   coreMessage:
     "Alphabyte helps businesses build, automate and grow through technology.",
   description:
-    "Alphabyte is a software development and digital solutions company. We build websites, mobile apps, ERP and CRM systems and 3D & AR experiences that help businesses innovate, automate and scale.",
+    "Alphabyte is a software development and digital solutions company based in Lahore, Pakistan. We build websites, mobile apps, e-commerce stores, ERP and CRM systems, and 3D & AR experiences that help businesses innovate, automate and scale.",
   url: process.env.NEXT_PUBLIC_SITE_URL || "https://alphabyte.example.com",
-  /** WhatsApp number in international format without "+" — placeholder until confirmed. */
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "923000000000",
-  whatsappDisplay: "+92 300 000 0000",
-  /** Business email — intentionally empty until confirmed by the company. */
-  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "",
+  /** WhatsApp number in international format without "+". */
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || "923148756040",
+  whatsappDisplay: "+92 314 8756040",
+  /** Business email. */
+  email: process.env.NEXT_PUBLIC_BUSINESS_EMAIL || "helloalphabyte@gmail.com",
   /** Calendly scheduling URL — empty until configured in env. */
   calendly: process.env.NEXT_PUBLIC_CALENDLY_URL || "",
-  location: "Pakistan",
+  location: "Lahore, Pakistan",
   socials: [
     { label: "LinkedIn", href: "https://www.linkedin.com/company/alphabyte" },
     { label: "Facebook", href: "https://facebook.com/alphabyte" },
