@@ -1,37 +1,19 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { whatsappLink } from "@/lib/site";
 
 /**
- * Floating WhatsApp FAB. Lifts upward when the page bottom is near so it
- * doesn't cover the footer's bottom bar.
+ * Floating WhatsApp FAB. The footer reserves bottom clearance (pb-32) so the
+ * FAB never covers footer content at the end of the page.
  */
 export default function WhatsAppButton() {
-  const [atBottom, setAtBottom] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      const remaining =
-        document.documentElement.scrollHeight -
-        window.scrollY -
-        window.innerHeight;
-      setAtBottom(remaining < 120);
-    };
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
-  }, []);
-
   return (
     <a
       href={whatsappLink()}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Alphabyte on WhatsApp"
-      className={`fixed right-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_20px_rgb(37_211_102/0.35)] transition-all duration-300 hover:scale-105 sm:right-6 ${
-        atBottom ? "bottom-24" : "bottom-4 sm:bottom-6"
-      }`}
+      className="fixed right-4 bottom-4 z-40 inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-[0_6px_20px_rgb(37_211_102/0.35)] transition-all duration-300 hover:scale-105 sm:right-6 sm:bottom-6"
     >
       <svg
         viewBox="0 0 24 24"

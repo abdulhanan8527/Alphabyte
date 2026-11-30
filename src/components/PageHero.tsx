@@ -24,7 +24,7 @@ export default function PageHero({
       <div className="relative mx-auto max-w-7xl px-4 pt-32 pb-16 sm:px-6 sm:pt-36 sm:pb-20 lg:px-8 lg:pt-40 lg:pb-24">
         <Reveal>
           <p className="micro-label !text-brand-light">{eyebrow}</p>
-          <h1 className="mt-4 max-w-3xl text-4xl font-semibold tracking-tight text-balance text-white sm:text-5xl">
+          <h1 className="mt-4 max-w-3xl text-3xl font-semibold tracking-tight text-balance text-white sm:text-5xl">
             {title}
           </h1>
           <div className="accent-bar mt-6 w-24" aria-hidden />

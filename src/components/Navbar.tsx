@@ -67,7 +67,7 @@ export default function Navbar() {
                 className="object-contain object-left"
               />
             </span>
-            <span className="hidden text-lg font-bold tracking-tight text-white sm:block">
+            <span className="text-base font-bold tracking-tight text-white sm:text-lg">
               ALPHA<span className="text-brand">BYTE</span>
             </span>
           </Link>
@@ -105,7 +105,7 @@ export default function Navbar() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white lg:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white lg:hidden"
             aria-expanded={open}
             aria-label="Open menu"
           >
@@ -146,7 +146,7 @@ export default function Navbar() {
                 <button
                   type="button"
                   onClick={() => setOpen(false)}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-white/15 text-white"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-lg border border-white/15 text-white"
                   aria-label="Close menu"
                 >
                   <X className="h-5 w-5" />

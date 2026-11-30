@@ -17,8 +17,8 @@ export default function ProcessPage() {
     <>
       <PageHero
         eyebrow="Our process"
-        title="Discovery → Planning → Design → Development → Testing → Launch"
-        description="A transparent six-stage process. You always know what is happening, what comes next and what you need to approve."
+        title="From discovery to launch, step by step"
+        description="Discovery → Planning → Design → Development → Testing → Launch. A transparent six-stage process — you always know what is happening, what comes next and what you need to approve."
       />
 
       <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">

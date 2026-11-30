@@ -53,7 +53,7 @@ export default function Footer() {
       </div>
 
       {/* Columns */}
-      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-4 pt-14 pb-32 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {/* Brand */}
           <div>
@@ -103,7 +103,7 @@ export default function Footer() {
                   <li key={link.href}>
                     <Link
                       href={link.href}
-                      className="text-sm text-white/65 transition-colors hover:text-brand"
+                      className="inline-block py-1 text-sm text-white/65 transition-colors hover:text-brand"
                     >
                       {link.label}
                     </Link>
@@ -120,7 +120,7 @@ export default function Footer() {
                 <li key={s.slug}>
                   <Link
                     href={`/services#${s.slug}`}
-                    className="text-sm text-white/65 transition-colors hover:text-brand"
+                    className="inline-block py-1 text-sm text-white/65 transition-colors hover:text-brand"
                   >
                     {s.title}
                   </Link>
@@ -148,7 +148,7 @@ export default function Footer() {
                 <li>
                   <a
                     href={`mailto:${site.email}`}
-                    className="text-sm text-white/65 transition-colors hover:text-brand"
+                    className="inline-block py-1 text-sm text-white/65 transition-colors hover:text-brand"
                   >
                     {site.email}
                   </a>
@@ -164,31 +164,31 @@ export default function Footer() {
           <p className="text-xs text-white/45">
             © {CURRENT_YEAR} {site.name}. All rights reserved.
           </p>
-          <div className="flex items-center gap-5">
-            <ul className="flex items-center gap-5">
-              <li>
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <li className="shrink-0">
                 <Link
                   href="/privacy-policy"
-                  className="text-xs text-white/45 hover:text-white"
+                  className="inline-block py-1.5 text-xs whitespace-nowrap text-white/45 hover:text-white"
                 >
                   Privacy Policy
                 </Link>
               </li>
-              <li>
+              <li className="shrink-0">
                 <Link
                   href="/terms"
-                  className="text-xs text-white/45 hover:text-white"
+                  className="inline-block py-1.5 text-xs whitespace-nowrap text-white/45 hover:text-white"
                 >
                   Terms of Service
                 </Link>
               </li>
               {site.socials.map((s) => (
-                <li key={s.label}>
+                <li key={s.label} className="shrink-0">
                   <a
                     href={s.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-xs text-white/45 hover:text-white"
+                    className="inline-block py-1.5 text-xs whitespace-nowrap text-white/45 hover:text-white"
                   >
                     {s.label}
                   </a>

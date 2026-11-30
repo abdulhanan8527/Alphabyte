@@ -41,12 +41,12 @@ export default function ProjectCard({ project }: { project: Project }) {
         </div>
       </Link>
       {project.liveUrl && (
-        <div className="border-t border-white/8 px-5 py-3 sm:px-6">
+        <div className="border-t border-white/8 px-5 py-2 sm:px-6">
           <a
             href={project.liveUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold text-white/60 transition-colors hover:text-brand"
+            className="inline-flex min-h-11 items-center gap-1.5 text-xs font-semibold text-white/70 transition-colors hover:text-brand"
           >
             <ExternalLink className="h-3.5 w-3.5" aria-hidden />
             Visit live project

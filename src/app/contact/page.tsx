@@ -29,7 +29,7 @@ const initialForm: FormState = {
 };
 
 const inputClass =
-  "w-full rounded-lg border border-white/12 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-fog transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25";
+  "w-full rounded-lg border border-white/12 bg-white/5 px-4 py-3 text-base md:text-sm text-white placeholder:text-fog transition-colors focus:border-brand focus:outline-none focus:ring-2 focus:ring-brand/25";
 
 export default function ContactPage() {
   const [form, setForm] = useState<FormState>(initialForm);
