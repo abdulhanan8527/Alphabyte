@@ -12,7 +12,7 @@ function SkeletonLine({ w = "w-full", tone = "bg-charcoal/10" }: { w?: string; t
 function BrowserChrome({ children }: { children: React.ReactNode }) {
   return (
     <div className="overflow-hidden rounded-xl border border-charcoal/10 bg-white shadow-lift">
-      <div className="flex items-center gap-1.5 border-b border-charcoal/8 bg-[#eef1ee] px-4 py-2.5">
+      <div className="flex items-center gap-1.5 border-b border-charcoal/8 bg-[#f0f3e9] px-4 py-2.5">
         <span className="h-2.5 w-2.5 rounded-full bg-burgundy/70" />
         <span className="h-2.5 w-2.5 rounded-full bg-charcoal/15" />
         <span className="h-2.5 w-2.5 rounded-full bg-brand/60" />
@@ -153,13 +153,13 @@ export default function ProjectVisual({
           <div className="relative flex h-40 items-center justify-center rounded-lg bg-charcoal/90 sm:h-48">
             {/* wireframe cube */}
             <svg viewBox="0 0 100 100" className="h-20 w-20 sm:h-24 sm:w-24" aria-hidden>
-              <g fill="none" stroke="#16851D" strokeWidth="2">
+              <g fill="none" stroke="#55B900" strokeWidth="2">
                 <path d="M30 35 L70 35 L70 75 L30 75 Z" />
                 <path d="M42 23 L82 23 L82 63 L70 75 L70 35 L30 35 Z" stroke="#ffffff" strokeOpacity="0.55" />
                 <path d="M30 35 L42 23 M70 35 L82 23 M70 75 L82 63" stroke="#ffffff" strokeOpacity="0.55" />
               </g>
-              <circle cx="30" cy="35" r="3" fill="#16851D" />
-              <circle cx="70" cy="75" r="3" fill="#16851D" />
+              <circle cx="30" cy="35" r="3" fill="#55B900" />
+              <circle cx="70" cy="75" r="3" fill="#55B900" />
               <circle cx="82" cy="23" r="3" fill="#A30D50" />
             </svg>
             <span className="absolute bottom-2 rounded-full bg-brand px-2 py-0.5 text-[9px] font-semibold text-white">

@@ -88,17 +88,24 @@ export default function StickyStack({ items }: { items: StackItem[] }) {
             ref={(el) => {
               itemRefs.current[i] = el;
             }}
-            className="lg:sticky"
-            style={{ top: `${7 + i * 1.5}rem`, zIndex: i + 1 }}
+            className="sticky"
+            style={{ top: `${4.5 + i * 0.8}rem`, zIndex: i + 1 }}
           >
-            {/* Mobile: show heading above each card */}
-            <div className="mb-4 lg:hidden">
-              <p className="micro-label mb-2">{item.eyebrow}</p>
-              <h3 className="text-2xl font-semibold tracking-tight text-white">
-                {item.title}
-              </h3>
+            {/* Mobile: opaque heading slot; only the active card's text shows */}
+            <div className="mb-4 bg-night lg:hidden">
+              <div
+                className={`transition-opacity duration-300 ${
+                  i === active ? "opacity-100" : "invisible opacity-0"
+                }`}
+              >
+                <p className="micro-label mb-2">{item.eyebrow}</p>
+                <h3 className="text-2xl font-semibold tracking-tight text-white">
+                  {item.title}
+                </h3>
+              </div>
             </div>
-            {item.card}
+            {/* opaque backing so pinned cards never bleed through */}
+            <div className="rounded-3xl bg-night">{item.card}</div>
           </div>
         ))}
       </div>

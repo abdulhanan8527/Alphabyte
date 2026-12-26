@@ -46,7 +46,7 @@ function escapeHtml(value: string): string {
     .replace(/'/g, "&#39;");
 }
 
-const BRAND = "#16851D";
+const BRAND = "#55B900";
 const BURGUNDY = "#A30D50";
 const NIGHT = "#0e1011";
 

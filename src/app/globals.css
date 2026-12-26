@@ -3,9 +3,9 @@
 /* Alphabyte dark design system — charcoal canvas, green primary, burgundy energy accent */
 @theme {
   /* Brand colors */
-  --color-brand: #16851d;
-  --color-brand-dark: #0f6b16;
-  --color-brand-light: #eaf6eb;
+  --color-brand: #55b900;
+  --color-brand-dark: #459400;
+  --color-brand-light: #f0f8e8;
   --color-burgundy: #a30d50;
   --color-burgundy-dark: #820a40;
   --color-burgundy-light: #fdeef4;
@@ -37,7 +37,7 @@
   /* Elevation on dark */
   --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3), 0 12px 32px -16px rgb(0 0 0 / 0.5);
   --shadow-lift: 0 10px 30px rgb(163 13 80 / 0.12), 0 4px 12px rgb(0 0 0 / 0.4);
-  --shadow-glow: 0 4px 18px rgb(22 133 29 / 0.35);
+  --shadow-glow: 0 4px 18px rgb(85 185 0 / 0.35);
 
   /* Motion */
   --animate-marquee: marquee 40s linear infinite;
@@ -171,7 +171,7 @@ body {
 .glow-brand {
   background: radial-gradient(
     ellipse at center,
-    rgb(22 133 29 / 0.22) 0%,
+    rgb(85 185 0 / 0.22) 0%,
     transparent 70%
   );
 }
@@ -189,12 +189,88 @@ body {
   background-size: 120px 104px;
 }
 
+/* 3D card-wall cylinder: cards ride a slowly rotating ring */
+@keyframes cylspin {
+  from {
+    transform: rotateY(0deg);
+  }
+  to {
+    transform: rotateY(360deg);
+  }
+}
+.cyl {
+  animation: cylspin 48s linear infinite;
+  transform-style: preserve-3d;
+}
+
+/* Floating ambient particles */
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-16px);
+    opacity: 0.9;
+  }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
+
+/* Pulsing glow on wall cards ("live" feel) */
+@keyframes cardglow {
+  0%,
+  100% {
+    box-shadow: 0 0 22px rgb(85 185 0 / 0.25);
+  }
+  50% {
+    box-shadow: 0 0 46px rgb(163 13 80 / 0.4);
+  }
+}
+.cardglow {
+  animation: cardglow 4s ease-in-out infinite;
+}
+
+/* Sheen sweep on hero service cards — a looping "video" glint */
+@keyframes sheen {
+  0% {
+    transform: translateX(-130%) skewX(-14deg);
+  }
+  55%,
+  100% {
+    transform: translateX(230%) skewX(-14deg);
+  }
+}
+.service-sheen {
+  position: absolute;
+  inset: -1px;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 32%,
+    rgb(85 185 0 / 0.12) 45%,
+    rgb(255 255 255 / 0.07) 50%,
+    rgb(85 185 0 / 0.12) 55%,
+    transparent 68%
+  );
+  animation: sheen 5.6s ease-in-out infinite;
+}
+.service-card:hover .service-sheen {
+  animation-duration: 2.4s;
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
   .marquee-track,
+  .cyl,
+  .floaty,
+  .cardglow,
+  .service-sheen,
   [class*="animate-"] {
     animation: none !important;
   }

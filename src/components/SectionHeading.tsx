@@ -1,4 +1,5 @@
 import Reveal from "./Reveal";
+import KineticWords from "./KineticWords";
 
 /**
  * Section header in the site's signature style: left-aligned heading with a
@@ -23,7 +24,7 @@ export default function SectionHeading({
     <Reveal className={`max-w-3xl ${centered ? "mx-auto text-center" : "text-left"}`}>
       {eyebrow && <p className="micro-label mb-3">{eyebrow}</p>}
       <h2 className="text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl lg:text-[2.8rem] lg:leading-[1.1]">
-        {title}
+        <KineticWords text={title} />
       </h2>
       <div
         className={`accent-bar mt-5 w-24 ${centered ? "mx-auto" : ""}`}
