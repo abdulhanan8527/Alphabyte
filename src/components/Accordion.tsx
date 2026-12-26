@@ -6,12 +6,24 @@ import { Minus, Plus } from "lucide-react";
 export type Faq = { q: string; a: string };
 
 /** Single-open FAQ accordion with smooth grid-row expansion. */
-export default function Accordion({ items }: { items: Faq[] }) {
+export default function Accordion({
+  items,
+  previewCount,
+}: {
+  items: Faq[];
+  previewCount?: number;
+}) {
   const [open, setOpen] = useState<number | null>(0);
+  const [showAll, setShowAll] = useState(false);
+  const visible =
+    showAll || previewCount === undefined
+      ? items
+      : items.slice(0, previewCount);
 
   return (
-    <div className="divide-y divide-white/10 border-y border-white/10">
-      {items.map((item, i) => {
+    <>
+      <div className="divide-y divide-white/10 border-y border-white/10">
+        {visible.map((item, i) => {
         const isOpen = open === i;
         return (
           <div key={item.q}>
@@ -22,7 +34,7 @@ export default function Accordion({ items }: { items: Faq[] }) {
               className="flex w-full items-center justify-between gap-6 py-5 text-left transition-colors duration-300 hover:text-white"
             >
               <span
-                className={`text-base font-medium transition-colors duration-300 md:text-lg ${
+                className={`text-base font-semibold transition-colors duration-300 md:text-lg ${
                   isOpen ? "text-white" : "text-white/85"
                 }`}
               >
@@ -51,7 +63,17 @@ export default function Accordion({ items }: { items: Faq[] }) {
             </div>
           </div>
         );
-      })}
-    </div>
+        })}
+      </div>
+      {!showAll && previewCount !== undefined && items.length > previewCount && (
+        <button
+          type="button"
+          onClick={() => setShowAll(true)}
+          className="mt-6 text-sm font-semibold text-brand transition-colors duration-300 hover:text-white"
+        >
+          Show all {items.length} questions
+        </button>
+      )}
+    </>
   );
 }

@@ -15,7 +15,7 @@ import Marquee from "@/components/Marquee";
 import Reveal from "@/components/Reveal";
 import ButtonLink from "@/components/ButtonLink";
 import SectionHeading from "@/components/SectionHeading";
-import StickyStack from "@/components/StickyStack";
+import PortfolioStack from "@/components/PortfolioStack";
 import TiltCard from "@/components/TiltCard";
 import Accordion from "@/components/Accordion";
 import ProjectVisual from "@/components/ProjectVisual";
@@ -227,7 +227,7 @@ export default function Home() {
           {industries.map((industry) => (
             <span
               key={industry.slug}
-              className="mx-3 flex h-12 items-center rounded-full border border-burgundy/25 bg-burgundy/8 px-5 text-sm font-medium text-white/60"
+              className="mx-3 flex h-12 items-center rounded-full border border-burgundy/25 bg-burgundy/8 px-5 text-sm font-semibold text-white/60"
             >
               {industry.name}
             </span>
@@ -294,7 +294,7 @@ export default function Home() {
               ].map((row) => (
                 <div key={row.k}>
                   <dt className="micro-label">{row.k}</dt>
-                  <dd className="mt-1 text-sm font-medium text-white">
+                  <dd className="mt-1 text-sm font-semibold text-white">
                     {row.v}
                   </dd>
                 </div>
@@ -386,7 +386,7 @@ export default function Home() {
           {TECH_MARQUEE.map((tech) => (
             <span
               key={tech}
-              className="mx-3 flex h-14 items-center rounded-xl border border-white/8 bg-white/4 px-6 text-sm font-medium text-white/55 transition-colors duration-300 hover:text-white"
+              className="mx-3 flex h-14 items-center rounded-xl border border-white/8 bg-white/4 px-6 text-sm font-semibold text-white/55 transition-colors duration-300 hover:text-white"
             >
               {tech}
             </span>
@@ -403,7 +403,7 @@ export default function Home() {
             description="Real projects for real businesses — from government platforms and e-commerce stores to enterprise SaaS tools. Each case study pins and stacks over the previous one as you scroll."
           />
           <div className="mt-16">
-            <StickyStack
+            <PortfolioStack
               items={projects.map((project) => ({
                 eyebrow: `${project.category} — ${project.industry}`,
                 title: project.title,
@@ -421,7 +421,7 @@ export default function Home() {
                           {project.technologies.slice(0, 5).map((tech) => (
                             <li
                               key={tech}
-                              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-medium text-white/75"
+                              className="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-[11px] font-semibold text-white/75"
                             >
                               {tech}
                             </li>
@@ -454,7 +454,7 @@ export default function Home() {
       <section className="relative overflow-hidden py-20 lg:py-28">
         <Parallax axis="x" from={120} to={-120} className="pointer-events-none">
           <p
-            className="whitespace-nowrap text-[16vw] font-extrabold leading-none text-transparent select-none"
+            className="whitespace-nowrap text-[16vw] font-bold leading-none text-transparent select-none"
             style={{ WebkitTextStroke: "1px rgba(255,255,255,0.07)" }}
             aria-hidden
           >
@@ -531,7 +531,7 @@ export default function Home() {
             </Reveal>
           </div>
           <Reveal delay={0.1}>
-            <Accordion items={faqs} />
+            <Accordion items={faqs} previewCount={4} />
           </Reveal>
         </div>
       </section>

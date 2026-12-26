@@ -39,7 +39,7 @@ export default function InsightsPage() {
                 className="group glass flex h-full flex-col rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:border-burgundy-light/40 hover:shadow-lift sm:p-8"
               >
                 <div className="flex flex-wrap items-center gap-3 text-xs text-mist">
-                  <span className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 font-medium text-brand-light">
+                  <span className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 font-semibold text-brand-light">
                     {post.category}
                   </span>
                   <span className="inline-flex items-center gap-1.5">

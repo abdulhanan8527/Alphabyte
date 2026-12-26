@@ -154,7 +154,7 @@ export default function ContactPage() {
                       className={inputClass}
                       placeholder="Your name"
                     />
-                    {errors.name && <p className="mt-1.5 text-xs font-medium text-burgundy-light">{errors.name}</p>}
+                    {errors.name && <p className="mt-1.5 text-xs font-semibold text-burgundy-light">{errors.name}</p>}
                   </div>
                   <div>
                     <label htmlFor="email" className="mb-1.5 block text-sm font-semibold text-white">
@@ -170,7 +170,7 @@ export default function ContactPage() {
                       className={inputClass}
                       placeholder="you@company.com"
                     />
-                    {errors.email && <p className="mt-1.5 text-xs font-medium text-burgundy-light">{errors.email}</p>}
+                    {errors.email && <p className="mt-1.5 text-xs font-semibold text-burgundy-light">{errors.email}</p>}
                   </div>
                   <div>
                     <label htmlFor="phone" className="mb-1.5 block text-sm font-semibold text-white">
@@ -186,7 +186,7 @@ export default function ContactPage() {
                       className={inputClass}
                       placeholder="+92 3xx xxxxxxx"
                     />
-                    {errors.phone && <p className="mt-1.5 text-xs font-medium text-burgundy-light">{errors.phone}</p>}
+                    {errors.phone && <p className="mt-1.5 text-xs font-semibold text-burgundy-light">{errors.phone}</p>}
                   </div>
                   <div>
                     <label htmlFor="company" className="mb-1.5 block text-sm font-semibold text-white">
@@ -221,7 +221,7 @@ export default function ContactPage() {
                       ))}
                       <option value="Other">Something else / not sure yet</option>
                     </select>
-                    {errors.service && <p className="mt-1.5 text-xs font-medium text-burgundy-light">{errors.service}</p>}
+                    {errors.service && <p className="mt-1.5 text-xs font-semibold text-burgundy-light">{errors.service}</p>}
                   </div>
                   <div className="sm:col-span-2">
                     <label htmlFor="message" className="mb-1.5 block text-sm font-semibold text-white">
@@ -236,7 +236,7 @@ export default function ContactPage() {
                       className={inputClass}
                       placeholder="What problem are you solving? What should the finished project do?"
                     />
-                    {errors.message && <p className="mt-1.5 text-xs font-medium text-burgundy-light">{errors.message}</p>}
+                    {errors.message && <p className="mt-1.5 text-xs font-semibold text-burgundy-light">{errors.message}</p>}
                   </div>
                 </div>
 
@@ -254,7 +254,7 @@ export default function ContactPage() {
                 </div>
 
                 {serverError && (
-                  <p role="alert" className="mt-4 rounded-lg border border-burgundy/40 bg-burgundy/15 px-4 py-3 text-sm font-medium text-burgundy-light">
+                  <p role="alert" className="mt-4 rounded-lg border border-burgundy/40 bg-burgundy/15 px-4 py-3 text-sm font-semibold text-burgundy-light">
                     {serverError}
                   </p>
                 )}

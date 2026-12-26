@@ -138,11 +138,11 @@ export default async function CaseStudyPage({ params }: PageProps) {
                 <dl className="mt-4 space-y-4 text-sm">
                   <div>
                     <dt className="font-semibold text-fog">Category</dt>
-                    <dd className="mt-0.5 font-medium text-white">{project.category}</dd>
+                    <dd className="mt-0.5 font-semibold text-white">{project.category}</dd>
                   </div>
                   <div>
                     <dt className="font-semibold text-fog">Client industry</dt>
-                    <dd className="mt-0.5 font-medium text-white">{project.industry}</dd>
+                    <dd className="mt-0.5 font-semibold text-white">{project.industry}</dd>
                   </div>
                   <div>
                     <dt className="font-semibold text-fog">Technologies used</dt>
@@ -150,7 +150,7 @@ export default async function CaseStudyPage({ params }: PageProps) {
                       {project.technologies.map((t) => (
                         <span
                           key={t}
-                          className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-light"
+                          className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-light"
                         >
                           {t}
                         </span>

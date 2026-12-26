@@ -221,7 +221,7 @@ export default function AboutPage() {
                   >
                     ✓
                   </span>
-                  <span className="text-sm leading-relaxed font-medium text-white">
+                  <span className="text-sm leading-relaxed font-semibold text-white">
                     {reason}
                   </span>
                 </li>

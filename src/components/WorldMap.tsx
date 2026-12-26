@@ -180,7 +180,7 @@ export default function WorldMap() {
           <Link
             key={m.label}
             href="/contact"
-            className="rounded-full border border-white/12 bg-white/4 px-4 py-1.5 text-xs font-medium text-white/75 transition-colors duration-300 hover:border-brand/50 hover:text-white"
+            className="rounded-full border border-white/12 bg-white/4 px-4 py-1.5 text-xs font-semibold text-white/75 transition-colors duration-300 hover:border-brand/50 hover:text-white"
           >
             {m.label}
           </Link>

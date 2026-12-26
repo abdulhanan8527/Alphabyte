@@ -51,7 +51,7 @@ export default async function ArticlePage({ params }: PageProps) {
           </Link>
 
           <header className="mt-6">
-            <span className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-medium text-brand-light">
+            <span className="rounded-full border border-brand/40 bg-brand/10 px-3 py-1 text-xs font-semibold text-brand-light">
               {post.category}
             </span>
             <h1 className="mt-4 text-3xl font-semibold tracking-tight text-balance text-white sm:text-4xl">

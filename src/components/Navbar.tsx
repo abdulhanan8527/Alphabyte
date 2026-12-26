@@ -78,7 +78,7 @@ export default function Navbar() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className={`nav-link py-1 text-[13px] font-medium transition-colors duration-300 ${
+                  className={`nav-link py-1 text-[13px] font-semibold transition-colors duration-300 ${
                     isActive(link.href)
                       ? "text-white"
                       : "text-mist hover:text-white"
@@ -158,7 +158,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setOpen(false)}
-                      className={`block py-4 text-sm font-medium transition-colors ${
+                      className={`block py-4 text-sm font-semibold transition-colors ${
                         isActive(link.href)
                           ? "text-brand"
                           : "text-white/85 hover:text-white"
