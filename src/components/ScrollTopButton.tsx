@@ -2,6 +2,7 @@
 
 import { ArrowUp } from "lucide-react";
 import { useEffect, useState } from "react";
+import { lenisRef } from "@/components/SmoothScroll";
 
 /** Circular scroll-to-top button that appears after scrolling down. */
 export default function ScrollTopButton() {
@@ -17,7 +18,10 @@ export default function ScrollTopButton() {
   return (
     <button
       type="button"
-      onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+      onClick={() => {
+        if (lenisRef.current) lenisRef.current.scrollTo(0, { duration: 1.2 });
+        else window.scrollTo({ top: 0, behavior: "smooth" });
+      }}
       aria-label="Scroll to top"
       className={`inline-flex size-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-brand hover:bg-brand ${
         visible ? "opacity-100" : "pointer-events-none opacity-0"

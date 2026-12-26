@@ -18,6 +18,9 @@ export default function TiltCard({
 
   const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (reduceMotion || !ref.current) return;
+    /* promote to a compositor layer only while the pointer is inside */
+    if (ref.current.style.willChange !== "transform")
+      ref.current.style.willChange = "transform";
     const rect = ref.current.getBoundingClientRect();
     const px = (e.clientX - rect.left) / rect.width - 0.5;
     const py = (e.clientY - rect.top) / rect.height - 0.5;
@@ -31,7 +34,10 @@ export default function TiltCard({
     ref.current.style.transition = "transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1)";
     ref.current.style.transform = "perspective(900px) rotateX(0deg) rotateY(0deg)";
     window.setTimeout(() => {
-      if (ref.current) ref.current.style.transition = "";
+      if (ref.current) {
+        ref.current.style.transition = "";
+        ref.current.style.willChange = "auto";
+      }
     }, 500);
   };
 
@@ -41,7 +47,7 @@ export default function TiltCard({
       onMouseMove={onMove}
       onMouseLeave={onLeave}
       className={className}
-      style={{ transformStyle: "preserve-3d", willChange: "transform" }}
+      style={{ transformStyle: "preserve-3d" }}
     >
       {children}
     </motion.div>

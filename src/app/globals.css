@@ -62,9 +62,7 @@
   }
 }
 
-html {
-  scroll-behavior: smooth;
-}
+/* Lenis drives smoothing; CSS scroll-behavior would double-interpolate */
 
 body {
   @apply bg-night font-sans text-mist antialiased;
@@ -261,16 +259,27 @@ body {
   animation-duration: 2.4s;
 }
 
+/* 3D hero chunk fades in once mounted (never a hard pop) */
+@keyframes canvas-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.canvas-fade {
+  animation: canvas-fade 1.1s ease 0.15s both;
+}
+
 /* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
   .marquee-track,
   .cyl,
   .floaty,
   .cardglow,
   .service-sheen,
+  .canvas-fade,
   [class*="animate-"] {
     animation: none !important;
   }

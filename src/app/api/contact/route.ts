@@ -74,8 +74,6 @@ export async function POST(request: Request) {
 
   const payload: ContactPayload = { name, email, phone, company, service, message, website: "" };
   submissions.push(payload);
-  // Server log so enquiries are visible during development / in host logs.
-  console.info("[contact-enquiry]", JSON.stringify(payload));
 
   // Send the personalised Calendly scheduling link to the visitor and notify
   // the team internally. Both fail gracefully if email isn't configured yet,

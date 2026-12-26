@@ -1,14 +1,11 @@
 "use client";
 
-import { useEffect, useRef } from "react";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useRef, useState } from "react";
 
 /**
  * Kinetic line-mask reveal: each word rises out of its own overflow-hidden
- * slot as the heading enters the viewport (ScrollTrigger, once).
+ * slot as the heading enters the viewport (IntersectionObserver, once).
+ * Pure CSS transitions — no animation library needed.
  */
 export default function KineticWords({
   text,
@@ -18,27 +15,27 @@ export default function KineticWords({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement>(null);
+  const [shown, setShown] = useState(false);
   const words = text.split(" ");
 
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const ctx = gsap.context(() => {
-      gsap.fromTo(
-        el.querySelectorAll("[data-word]"),
-        { yPercent: 115, opacity: 0 },
-        {
-          yPercent: 0,
-          opacity: 1,
-          duration: 0.8,
-          stagger: 0.055,
-          ease: "power3.out",
-          scrollTrigger: { trigger: el, start: "top 88%", once: true },
-        },
-      );
-    }, el);
-    return () => ctx.revert();
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setShown(true);
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        if (entries.some((e) => e.isIntersecting)) {
+          setShown(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2, rootMargin: "0px 0px -12% 0px" },
+    );
+    io.observe(el);
+    return () => io.disconnect();
   }, [text]);
 
   return (
@@ -48,7 +45,15 @@ export default function KineticWords({
           key={`${word}-${i}`}
           className="-mb-[0.14em] inline-block overflow-hidden pb-[0.14em] align-bottom"
         >
-          <span data-word className="inline-block will-change-transform">
+          <span
+            data-word
+            className="inline-block transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.33,1,0.68,1)]"
+            style={{
+              transform: shown ? "translateY(0)" : "translateY(115%)",
+              opacity: shown ? 1 : 0,
+              transitionDelay: `${i * 55}ms`,
+            }}
+          >
             {word}
             {i < words.length - 1 ? "\u00A0" : ""}
           </span>

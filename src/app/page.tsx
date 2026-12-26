@@ -1,4 +1,5 @@
 import Link from "next/link";
+import dynamic from "next/dynamic";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -22,7 +23,10 @@ import HeroScene from "@/components/HeroScene";
 import Counter from "@/components/Counter";
 import Parallax from "@/components/Parallax";
 import HorizontalProcess from "@/components/HorizontalProcess";
-import WorldMap from "@/components/WorldMap";
+/* 106KB of TopoJSON + d3-geo stay out of the initial bundle */
+const WorldMap = dynamic(() => import("@/components/WorldMap"), {
+  loading: () => <div className="min-h-[300px] sm:min-h-[420px]" aria-hidden />,
+});
 import { services } from "@/lib/services";
 import { processSteps } from "@/lib/process";
 import { industries } from "@/lib/industries";

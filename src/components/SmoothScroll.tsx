@@ -3,32 +3,35 @@
 import { useEffect } from "react";
 import Lenis from "lenis";
 import "lenis/dist/lenis.css";
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+/** Exposed so buttons can scroll through Lenis instead of fighting it. */
+export const lenisRef: { current: Lenis | null } = { current: null };
 
 /**
  * Kinetic scroll base for the whole site: Lenis glides the native scrollbar
- * (wheel + touch) while GSAP's ticker drives it, so ScrollTrigger stays in
- * sync. Skipped entirely under prefers-reduced-motion.
+ * (wheel + touch) driven by a single RAF loop. Skipped entirely under
+ * prefers-reduced-motion.
  */
 export default function SmoothScroll() {
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const lenis = new Lenis({
-      lerp: 0.12,
+      lerp: 0.15,
       smoothWheel: true,
       syncTouch: true,
-      syncTouchLerp: 0.14,
+      syncTouchLerp: 0.2,
       touchMultiplier: 1.6,
     });
-    lenis.on("scroll", () => ScrollTrigger.update());
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
+    lenisRef.current = lenis;
+    let frame = 0;
+    const loop = (time: number) => {
+      lenis.raf(time);
+      frame = requestAnimationFrame(loop);
+    };
+    frame = requestAnimationFrame(loop);
     return () => {
-      gsap.ticker.remove(tick);
+      cancelAnimationFrame(frame);
+      lenisRef.current = null;
       lenis.destroy();
     };
   }, []);
