@@ -95,7 +95,7 @@ export default function Home() {
             </p>
             <h1 className="mt-5 max-w-2xl text-4xl font-bold tracking-tight text-balance text-white sm:text-6xl lg:text-7xl lg:leading-[1.05]">
               Complex challenges.{" "}
-              <span className="bg-gradient-to-r from-brand to-burgundy bg-clip-text text-transparent">
+              <span className="text-brand [text-shadow:0_0_28px_rgba(94,230,0,0.45)]">
                 Simple solutions.
               </span>
             </h1>
@@ -191,13 +191,14 @@ export default function Home() {
             </div>
           </div>,
           <div key="stop-desk" className="glass max-w-xl rounded-3xl p-8 sm:p-10">
-            <p className="micro-label !text-brand-light">At the desk</p>
+            <p className="micro-label !text-brand-light">Meet the machine</p>
             <h2 className="mt-4 text-3xl font-bold tracking-tight text-white sm:text-4xl">
               Walk in with an idea. Leave with a product.
             </h2>
             <p className="mt-4 text-base leading-relaxed text-mist">
-              That is live code on the screen — the same kind we ship every
-              week. Take the next desk and start yours.
+              No stock hero, no template — a character we modelled, rigged and
+              coded ourselves, watching you back. That is the craft we ship
+              every week.
             </p>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <ButtonLink href="/contact" className="px-8 py-3.5">

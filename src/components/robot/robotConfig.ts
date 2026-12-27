@@ -38,7 +38,7 @@ export const ROBOT_LOOK = {
   accent: "#a30d50",
   visor: "#b0b0b8",
   hands: "#77777e",
-  eyes: "#55b900",
+  eyes: "#5ee600",
   /* >1 scalar on the eye decal so the lime reads through Bloom */
   eyeGain: 1.7,
   logoText: "ALPHABYTE",
@@ -46,16 +46,14 @@ export const ROBOT_LOOK = {
 } as const;
 
 /**
- * Desk-local placement inside the hero's DevDesk group. The chair slot is the
- * only composition position visible across all three walk-in stops; the mascot
- * is turned ~45° toward the visiting camera so the visor and eyes stay readable
- * instead of being seen from behind.
+ * Stage-local placement: the mascot stands centred on the neon hover pad,
+ * turned toward the closing camera so the visor and eyes carry the frame.
  */
 export const ROBOT_PLACEMENT = {
-  position: [-0.42, 0.34, 0.66] as [number, number, number],
-  rotation: [0.04, 1.03, 0] as [number, number, number],
-  /* model is normalised to unit height, so this is the seated body height */
-  scale: 1.25,
+  position: [0, 0.02, 0] as [number, number, number],
+  rotation: [0.02, 0.85, 0] as [number, number, number],
+  /* model is normalised to unit height, so this is the standing body height */
+  scale: 1.45,
 } as const;
 
 export const ROBOT_MODEL_URL = "/models/alphabyte-robot.glb";
@@ -66,7 +64,7 @@ export const ROBOT_MODEL_URL = "/models/alphabyte-robot.glb";
  * point and scaled down a notch so the whole silhouette stays in frame.
  */
 export const ROBOT_PLACEMENT_PORTRAIT = {
-  position: [-0.16, 0.34, 0.5] as [number, number, number],
-  rotation: [0.04, 1.03, 0] as [number, number, number],
-  scale: 1,
+  position: [0, 0.02, 0] as [number, number, number],
+  rotation: [0.02, 0.85, 0] as [number, number, number],
+  scale: 1.45,
 } as const;

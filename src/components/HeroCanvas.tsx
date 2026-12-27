@@ -23,119 +23,34 @@ function prefersReduced() {
   return reducedCache;
 }
 
-/* ── Live scrolling code on the laptop screen ───────────────── */
-function CodeScreen() {
-  const { ctx, texture } = useMemo(() => {
-    const canvas = document.createElement("canvas");
-    canvas.width = 256;
-    canvas.height = 160;
-    const ctx = canvas.getContext("2d")!;
-    const texture = new THREE.CanvasTexture(canvas);
-    texture.colorSpace = THREE.SRGBColorSpace;
-    return { ctx, texture };
-  }, []);
-  const lines = useMemo(
-    () =>
-      Array.from({ length: 40 }, (_, i) => ({
-        indent: (i * 7) % 4,
-        w: 40 + ((i * 37) % 150),
-        kind: i % 5,
-      })),
-    [],
-  );
-  const last = useRef(-1);
-
-  useFrame(({ clock }) => {
-    const t = prefersReduced() ? 0 : Math.floor(clock.getElapsedTime() * 8);
-    if (t === last.current) return;
-    last.current = t;
-    ctx.fillStyle = "#0b0f08";
-    ctx.fillRect(0, 0, 256, 160);
-    for (let r = 0; r < 20; r++) {
-      const line = lines[(r + t) % lines.length];
-      ctx.fillStyle =
-        line.kind === 0
-          ? "#55b900"
-          : line.kind === 1
-            ? "#d4608a"
-            : line.kind === 2
-              ? "#a2d973"
-              : "#3d4a33";
-      ctx.fillRect(8 + line.indent * 10, r * 8 + 4, line.w, 3);
-    }
-    texture.needsUpdate = true;
-  });
-
-  return (
-    <mesh position={[0, 0.3, -0.26]} rotation={[-0.2, 0, 0]}>
-      <planeGeometry args={[0.72, 0.46]} />
-      <meshBasicMaterial map={texture} toneMapped={false} />
-    </mesh>
-  );
-}
-
-/* ── Desk, laptop and developer ─────────────────────────────── */
-function DevDesk({
+/* ── Mascot stage: hover pad + robot ────────────────────────── */
+function RobotStage({
   pointer,
   onReady,
 }: {
   pointer: RefObject<PointerState>;
   onReady?: () => void;
 }) {
-
   return (
     <group position={[1.9, -0.55, 0]} rotation={[0, -0.55, 0]}>
-      {/* desk */}
-      <mesh position={[0, 0, 0]}>
-        <boxGeometry args={[3.2, 0.07, 1.4]} />
-        <meshStandardMaterial color="#161a11" roughness={0.5} metalness={0.3} />
+      {/* hover pad: anchors the leg-less bust and reads as a holo projector */}
+      <mesh position={[0, -0.04, 0]}>
+        <cylinderGeometry args={[0.62, 0.74, 0.08, 40]} />
+        <meshStandardMaterial color="#101309" roughness={0.5} metalness={0.4} />
       </mesh>
-      {[-1.5, 1.5].map((x) => (
-        <mesh key={x} position={[x, -0.38, 0]}>
-          <boxGeometry args={[0.06, 0.7, 1.2]} />
-          <meshStandardMaterial color="#11140c" roughness={0.6} metalness={0.4} />
-        </mesh>
-      ))}
-      {/* LED strip on the back edge */}
-      <mesh position={[0, 0.05, -0.65]}>
-        <boxGeometry args={[3.0, 0.03, 0.03]} />
-        <meshBasicMaterial color="#64d600" toneMapped={false} />
+      <mesh position={[0, 0.005, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.6, 0.67, 48]} />
+        <meshBasicMaterial color="#5ee600" toneMapped={false} />
       </mesh>
-      {/* mug */}
-      <mesh position={[0.95, 0.09, 0.35]}>
-        <cylinderGeometry args={[0.05, 0.045, 0.11, 16]} />
-        <meshStandardMaterial color="#a30d50" roughness={0.4} />
-      </mesh>
-
-      {/* laptop */}
-      <mesh position={[0, 0.06, 0.05]}>
-        <boxGeometry args={[0.78, 0.03, 0.52]} />
-        <meshStandardMaterial color="#1d2117" roughness={0.35} metalness={0.6} />
-      </mesh>
-      <mesh position={[0, 0.3, -0.28]} rotation={[-0.2, 0, 0]}>
-        <boxGeometry args={[0.76, 0.5, 0.02]} />
-        <meshStandardMaterial color="#1d2117" roughness={0.35} metalness={0.6} />
-      </mesh>
-      <CodeScreen />
       <pointLight
-        position={[0, 0.45, 0.2]}
-        intensity={3}
-        distance={3.2}
+        position={[0, 0.6, 0.5]}
+        intensity={6}
+        distance={3.4}
         decay={2}
-        color="#c3e6a6"
+        color="#5ee600"
       />
 
-      {/* chair */}
-      <mesh position={[0, 0.35, 0.62]}>
-        <boxGeometry args={[0.62, 0.08, 0.5]} />
-        <meshStandardMaterial color="#12150d" roughness={0.8} />
-      </mesh>
-      <mesh position={[0, 0.75, 0.86]}>
-        <boxGeometry args={[0.62, 0.72, 0.08]} />
-        <meshStandardMaterial color="#12150d" roughness={0.8} />
-      </mesh>
-
-      {/* Alphabyte mascot seated at the desk, tracking the cursor */}
+      {/* Alphabyte mascot, standing on the pad and tracking the cursor */}
       <RobotModel pointer={pointer} onReady={onReady} />
     </group>
   );
@@ -466,7 +381,7 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.1, 0.6, 8.4),
         new THREE.Vector3(1.0, 0.5, 5.6),
-        new THREE.Vector3(2.55, 0.9, 3.35),
+        new THREE.Vector3(3.15, 1.05, 3.7),
       ]),
     [],
   );
@@ -475,7 +390,7 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(1.6, 0.2, 0),
         new THREE.Vector3(1.9, 0.15, 0),
-        new THREE.Vector3(1.5, 0.5, 0.2),
+        new THREE.Vector3(1.9, 0.6, 0),
       ]),
     [],
   );
@@ -523,10 +438,10 @@ export default function HeroCanvas({
     >
       <fog attach="fog" args={["#0e1011", 8, 18]} />
       <ambientLight intensity={0.35} />
-      <pointLight position={[4, 3, 2]} intensity={26} decay={2} color="#55b900" />
+      <pointLight position={[4, 3, 2]} intensity={26} decay={2} color="#5ee600" />
       <pointLight position={[-3, 2, -3]} intensity={30} decay={2} color="#a30d50" />
       <Suspense fallback={null}>
-        <DevDesk pointer={pointer} onReady={onReady} />
+        <RobotStage pointer={pointer} onReady={onReady} />
         <HoloRing cards={cards} progress={progress} />
         <Dust />
       </Suspense>
