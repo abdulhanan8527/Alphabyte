@@ -2,7 +2,6 @@ import Link from "next/link";
 import dynamic from "next/dynamic";
 import {
   ArrowRight,
-  ArrowUpRight,
   CheckCircle2,
   ChevronDown,
   MessageCircle,

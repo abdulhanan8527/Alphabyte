@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import {
   motion,
@@ -11,9 +11,13 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import type { HeroSceneCard } from "./HeroCanvas";
+import { useRobotPointer } from "./robot/useRobotPointer";
+import RobotErrorBoundary from "./robot/RobotErrorBoundary";
+import { ROBOT_MODEL_URL } from "./robot/robotConfig";
 
-/* three.js lives in its own chunk and mounts after first paint,
-   so the hero copy is readable immediately and the 3D fades in. */
+/* three.js lives in its own chunk; the stage veil at the bottom of this file
+   holds the reveal until the robot's first frame, so copy and 3D land as one
+   composed scene instead of popping in over a flat gradient. */
 const HeroCanvas = dynamic(() => import("./HeroCanvas"), { ssr: false });
 
 export type { HeroSceneCard };
@@ -27,6 +31,8 @@ export default function HeroScene({
   stops: [ReactNode, ReactNode, ReactNode];
 }) {
   const ref = useRef<HTMLElement>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const pointer = useRobotPointer(stageRef);
   const { scrollYProgress } = useScroll({
     target: ref,
     offset: ["start start", "end end"],
@@ -40,6 +46,17 @@ export default function HeroScene({
   const p = isReduced ? scrollYProgress : eased;
 
   const [stop, setStop] = useState(0);
+  /* The stage stays under a loading veil until the robot has drawn its first
+     frame, so the hero never visibly swaps from a flat gradient to the 3D
+     scene. The .glb download is kicked off here so it races the JS chunk
+     instead of queueing behind it; a 5 s failsafe and any WebGL failure also
+     lift the veil so a slow or broken GPU can never strand the visitor. */
+  const [stageReady, setStageReady] = useState(false);
+  useEffect(() => {
+    fetch(ROBOT_MODEL_URL).catch(() => {});
+    const failsafe = setTimeout(() => setStageReady(true), 5000);
+    return () => clearTimeout(failsafe);
+  }, []);
   useMotionValueEvent(p, "change", (v) =>
     setStop(v < 0.34 ? 0 : v < 0.68 ? 1 : 2),
   );
@@ -53,7 +70,7 @@ export default function HeroScene({
 
   return (
     <section ref={ref} className="relative h-[320vh] bg-night">
-      <div className="sticky top-0 h-svh overflow-hidden">
+      <div ref={stageRef} className="sticky top-0 h-svh overflow-hidden">
         {/* poster-grade backdrop: never a black screen */}
         <div
           className="absolute inset-0"
@@ -65,7 +82,14 @@ export default function HeroScene({
         <div className="bg-grid-pattern absolute inset-0 opacity-60" aria-hidden />
 
         <div className="canvas-fade absolute inset-0">
-          <HeroCanvas cards={cards} progress={p} />
+          <RobotErrorBoundary onError={() => setStageReady(true)}>
+            <HeroCanvas
+              cards={cards}
+              progress={p}
+              pointer={pointer}
+              onReady={() => setStageReady(true)}
+            />
+          </RobotErrorBoundary>
         </div>
 
         {/* readability scrim over the 3D stage */}
@@ -115,6 +139,29 @@ export default function HeroScene({
             {stops[2]}
           </div>
         </motion.div>
+
+        {/* Loading veil: same backdrop as the stage, lifted only when the 3D
+            scene is actually on screen — copy and robot reveal as one. */}
+        <div
+          aria-hidden="true"
+          className={`absolute inset-0 z-20 flex items-center justify-center transition-opacity duration-700 ${
+            stageReady ? "pointer-events-none opacity-0" : "opacity-100"
+          }`}
+          style={{
+            background:
+              "radial-gradient(55% 45% at 70% 32%, rgba(85,185,0,0.26), transparent 70%), radial-gradient(45% 40% at 16% 82%, rgba(163,13,80,0.20), transparent 70%), linear-gradient(180deg, #0e1011 0%, #12140e 55%, #0e1011 100%)",
+          }}
+        >
+          <div className="flex flex-col items-center gap-4">
+            <span className="relative flex h-3 w-3">
+              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brand opacity-60" />
+              <span className="relative inline-flex h-3 w-3 rounded-full bg-brand" />
+            </span>
+            <span className="text-[11px] font-semibold uppercase tracking-[0.35em] text-white/40">
+              Preparing the studio
+            </span>
+          </div>
+        </div>
       </div>
     </section>
   );

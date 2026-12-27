@@ -1,6 +1,6 @@
 "use client";
 
-import { Suspense, useMemo, useRef, useState, type ReactNode } from "react";
+import { Suspense, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { Canvas, useFrame } from "@react-three/fiber";
 import {
   EffectComposer,
@@ -9,6 +9,8 @@ import {
 } from "@react-three/postprocessing";
 import type { MotionValue } from "framer-motion";
 import * as THREE from "three";
+import RobotModel from "./robot/RobotModel";
+import type { PointerState } from "./robot/useRobotPointer";
 
 export type HeroSceneCard = { title: string; tag?: string; icon?: ReactNode };
 
@@ -73,26 +75,13 @@ function CodeScreen() {
 }
 
 /* ── Desk, laptop and developer ─────────────────────────────── */
-function DevDesk() {
-  const forearms = useRef<(THREE.Group | null)[]>([]);
-  const hands = useRef<(THREE.Mesh | null)[]>([]);
-  const head = useRef<THREE.Mesh>(null);
-
-  useFrame(({ clock }) => {
-    if (prefersReduced()) return;
-    const t = clock.getElapsedTime();
-    forearms.current.forEach((arm, i) => {
-      if (arm) arm.rotation.x = -1.77 + Math.sin(t * 9 + i * 1.7) * 0.07;
-    });
-    hands.current.forEach((hand, i) => {
-      if (hand)
-        hand.position.y = 0.1 + Math.abs(Math.sin(t * 9 + i * 1.7)) * 0.015;
-    });
-    if (head.current) head.current.rotation.x = Math.sin(t * 1.4) * 0.04;
-  });
-
-  const sleeve = { color: "#1a2015", roughness: 0.85 };
-  const skin = "#d9a066";
+function DevDesk({
+  pointer,
+  onReady,
+}: {
+  pointer: RefObject<PointerState>;
+  onReady?: () => void;
+}) {
 
   return (
     <group position={[1.9, -0.55, 0]} rotation={[0, -0.55, 0]}>
@@ -146,55 +135,8 @@ function DevDesk() {
         <meshStandardMaterial color="#12150d" roughness={0.8} />
       </mesh>
 
-      {/* developer */}
-      <mesh position={[0, 0.62, 0.55]} rotation={[0.1, 0, 0]}>
-        <capsuleGeometry args={[0.24, 0.42, 8, 16]} />
-        <meshStandardMaterial {...sleeve} />
-      </mesh>
-      <mesh ref={head} position={[0, 1.04, 0.52]}>
-        <sphereGeometry args={[0.16, 24, 24]} />
-        <meshStandardMaterial color={skin} roughness={0.7} />
-      </mesh>
-      <mesh position={[0, 1.12, 0.5]}>
-        <sphereGeometry args={[0.165, 24, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
-        <meshStandardMaterial color="#a30d50" roughness={0.9} />
-      </mesh>
-      {[-1, 1].map((side, i) => (
-        <group
-          key={side}
-          position={[side * 0.26, 0.82, 0.5]}
-          rotation={[-2.0, 0, side * 0.18]}
-        >
-          <mesh position={[0, -0.16, 0]}>
-            <capsuleGeometry args={[0.06, 0.26, 6, 12]} />
-            <meshStandardMaterial {...sleeve} />
-          </mesh>
-          <group
-            ref={(el) => {
-              forearms.current[i] = el;
-            }}
-            position={[0, -0.32, 0]}
-            rotation={[0.23, 0, 0]}
-          >
-            <mesh position={[0, -0.14, 0]}>
-              <capsuleGeometry args={[0.05, 0.22, 6, 12]} />
-              <meshStandardMaterial {...sleeve} />
-            </mesh>
-          </group>
-        </group>
-      ))}
-      {[-0.16, 0.16].map((x, i) => (
-        <mesh
-          key={x}
-          ref={(el) => {
-            hands.current[i] = el;
-          }}
-          position={[x, 0.1, 0.12]}
-        >
-          <sphereGeometry args={[0.05, 12, 12]} />
-          <meshStandardMaterial color={skin} roughness={0.7} />
-        </mesh>
-      ))}
+      {/* Alphabyte mascot seated at the desk, tracking the cursor */}
+      <RobotModel pointer={pointer} onReady={onReady} />
     </group>
   );
 }
@@ -524,7 +466,7 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(0.1, 0.6, 8.4),
         new THREE.Vector3(1.0, 0.5, 5.6),
-        new THREE.Vector3(2.35, 0.62, 2.5),
+        new THREE.Vector3(2.55, 0.9, 3.35),
       ]),
     [],
   );
@@ -533,7 +475,7 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
       new THREE.CatmullRomCurve3([
         new THREE.Vector3(1.6, 0.2, 0),
         new THREE.Vector3(1.9, 0.15, 0),
-        new THREE.Vector3(1.8, 0.35, -0.15),
+        new THREE.Vector3(1.5, 0.5, 0.2),
       ]),
     [],
   );
@@ -558,9 +500,13 @@ function Rig({ progress }: { progress: MotionValue<number> }) {
 export default function HeroCanvas({
   cards,
   progress,
+  pointer,
+  onReady,
 }: {
   cards: HeroSceneCard[];
   progress: MotionValue<number>;
+  pointer: RefObject<PointerState>;
+  onReady?: () => void;
 }) {
   /* Full postprocessing only on fine-pointer, motion-allowed devices */
   const [heavy] = useState(
@@ -580,7 +526,7 @@ export default function HeroCanvas({
       <pointLight position={[4, 3, 2]} intensity={26} decay={2} color="#55b900" />
       <pointLight position={[-3, 2, -3]} intensity={30} decay={2} color="#a30d50" />
       <Suspense fallback={null}>
-        <DevDesk />
+        <DevDesk pointer={pointer} onReady={onReady} />
         <HoloRing cards={cards} progress={progress} />
         <Dust />
       </Suspense>
